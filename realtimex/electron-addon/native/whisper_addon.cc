@@ -611,7 +611,9 @@ protected:
     // Note: beam_size only applies to BEAM_SEARCH strategy, not GREEDY
 
     params.translate = false;
-    params.no_context = false; // Enable context for better accuracy
+    // No text of earlier calls: one "[BLANK_AUDIO]" would then make later
+    // speech blank too (realtimex-ai-app#3956).
+    params.no_context = true;
     params.single_segment = false;
 
     // Real-time speed optimizations
